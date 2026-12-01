@@ -1,0 +1,19 @@
+server {
+    listen ${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Keep redirects on the public HTTPS origin behind the reverse proxy.
+    absolute_redirect off;
+
+    # Revalidate HTML and Gatsby page data after deployments.
+    add_header Cache-Control "public, max-age=0, must-revalidate" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    error_page 404 /404.html;
+}

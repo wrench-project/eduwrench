@@ -5,8 +5,6 @@ import axios from "axios"
 import "./simulation_feedback.css"
 
 const SimulationFeedback = ({simulationID, trigger}) => {
-    const userEmail = localStorage.getItem("currentUser")
-    const userName = localStorage.getItem("userName")
     const ratings = ['Excellent', 'Good', 'Fair', 'Poor']
     const [open, setOpen] = useState(false)
     const [complete, setComplete] = useState(false)
@@ -14,6 +12,8 @@ const SimulationFeedback = ({simulationID, trigger}) => {
         setOpen(trigger)
     }, [trigger])
     useEffect(() => {
+        const userEmail = localStorage.getItem("currentUser")
+        const userName = localStorage.getItem("userName")
         axios
             .post(`${window.location.protocol}//${window.location.hostname}/backend/get/simfeedback`, {
                 userName: userName,
@@ -43,6 +43,8 @@ const SimulationFeedback = ({simulationID, trigger}) => {
                             feedback: ''
                         }}
                         onSubmit={(values, {setSubmitting}) => {
+                            const userEmail = localStorage.getItem("currentUser")
+                            const userName = localStorage.getItem("userName")
                             setTimeout(() => {
                                 const data = {
                                     userName: userName,

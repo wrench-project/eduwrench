@@ -22,14 +22,6 @@ const GOOGLE_CLIENT_ID =
 const CILOGON_CLIENT_ID =
   "cilogon:/client_id/b5deb22f68b35d12084368473a0881a"
 
-let redirect_uri = ""
-if (window.location.port === "") {
-  redirect_uri = `${window.location.protocol}//${window.location.hostname}/callback`
-}
-else {
-  redirect_uri = `${window.location.protocol}//${window.location.hostname}:${window.location.port}/callback`
-}
-
 // generate random state value
 const randomState = nanoid(20);
 
@@ -53,13 +45,9 @@ class SignIn extends Component {
     this.cilogin = this.cilogin.bind(this)
     this.cilogout = this.cilogout.bind(this)
 
-    this.cilogon_link = "https://cilogon.org/authorize" + "?" +
-      "response_type=code&" +
-      "client_id=" + CILOGON_CLIENT_ID + "&" +
-      "state=" + randomState + "&" +
-      "redirect_uri=" + redirect_uri + "&" +
-      "scope=openid email profile org.cilogon.userinfo";
+  }
 
+  componentDidMount() {
     if (!document.cookie) {
       localStorage.setItem("login", "false")
       this.setState(state => ({
@@ -177,12 +165,20 @@ class SignIn extends Component {
   }
 
   cilogin() {
+    const redirect_uri = `${window.location.origin}/callback`
+    const cilogon_link = "https://cilogon.org/authorize" + "?" +
+      "response_type=code&" +
+      "client_id=" + CILOGON_CLIENT_ID + "&" +
+      "state=" + randomState + "&" +
+      "redirect_uri=" + redirect_uri + "&" +
+      "scope=openid email profile org.cilogon.userinfo";
+
     const width = 600;
     const height = 700;
     const top = window.outerHeight / 2 + window.screenY - height / 2;
     const left = window.outerWidth / 2 + window.screenX - width / 2;
 
-    const child = window.open(this.cilogon_link, '_blank', `width=${width},height=${height},top=${top},left=${left}`);
+    const child = window.open(cilogon_link, '_blank', `width=${width},height=${height},top=${top},left=${left}`);
 
     window.addEventListener("message", (event) => {
 

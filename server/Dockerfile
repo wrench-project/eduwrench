@@ -56,7 +56,7 @@ RUN wget https://github.com/wrench-project/wrench/archive/v${WRENCH_VERSION}.tar
 #################################################
 
 # install PUGIXML
-RUN wget https://github.com/zeux/pugixml/releases/download/v1.12.1/pugixml-1.12.1.tar.gz && tar -xf pugixml-1.12.1.tar.gz && cd pugixml-1.12 && cmake . && make -j8 && sudo make install && cd .. && rm -rf pugixml-1.12*
+RUN wget https://github.com/zeux/pugixml/releases/download/v1.16/pugixml-1.16.tar.gz && tar -xf pugixml-1.16.tar.gz && cd pugixml-1.16 && cmake . && make -j8 && sudo make install && cd .. && rm -rf pugixml-16*
 
 
 # install Gatsby client
@@ -78,6 +78,13 @@ RUN sudo bash build-simulators.sh -j4
 # set volume for data server
 #RUN mkdir /home/wrench/data_server
 #VOLUME /home/wrench/eduwrench/data_server
+
+RUN mkdir -p /home/wrench/.npm \
+    && chown -R wrench:wrench /home/wrench/.npm
+ENV npm_config_cache=/home/wrench/.npm
+
+RUN npm install sqlite3 --save
+RUN npm install
 
 RUN npm install sqlite3 --save
 RUN npm install
