@@ -17,7 +17,7 @@ const Glossary = () => {
 
   const data = useStaticQuery(graphql`
     query GlossaryQuery {
-      allGlossaryYaml(sort: { order: ASC, fields: term }) {
+      allGlossaryYaml(sort: { term: ASC }) {
         nodes {
           term
           description
