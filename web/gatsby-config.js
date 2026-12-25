@@ -22,7 +22,6 @@ module.exports = {
         icon: `src/images/wrench_logo.png` // This path is relative to the root of the site.
       }
     },
-    `gatsby-plugin-nodejs`,
     `gatsby-plugin-react-helmet`,
     {
       resolve: `gatsby-source-filesystem`,
