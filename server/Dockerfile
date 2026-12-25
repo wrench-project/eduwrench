@@ -83,11 +83,7 @@ RUN mkdir -p /home/wrench/.npm \
     && chown -R wrench:wrench /home/wrench/.npm
 ENV npm_config_cache=/home/wrench/.npm
 
-RUN npm install sqlite3 --save
-RUN npm install
-
-RUN npm install sqlite3 --save
-RUN npm install
+RUN npm ci
 #RUN npm audit fix
 
 #RUN npx knex migrate:latest
